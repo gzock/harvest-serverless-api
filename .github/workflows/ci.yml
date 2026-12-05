@@ -28,13 +28,13 @@ jobs:
       AWS_EC2_METADATA_DISABLED: 'true'
       DYNAMODB_LOCAL_ENDPOINT: http://127.0.0.1:18000
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: '0.12.23'
+          version: '0.13.13'
           enable-cache: true
       - run: uv sync --frozen --group dev
       - run: uv run --frozen ruff check
@@ -62,18 +62,18 @@ jobs:
           PY
       - run: uv run --frozen pytest --junitxml=test-results/pytest.xml
       - run: make package
-      - run: uv tool run --from aws-sam-cli==1.169.0 sam validate --lint
-      - run: uv tool run --from aws-sam-cli==1.169.0 sam build
+      - run: uv tool run --python 3.14 --from aws-sam-cli==1.174.1 sam validate --lint
+      - run: uv tool run --python 3.14 --from aws-sam-cli==1.174.1 sam build
       - run: uv run --frozen python scripts/artifact_manifest.py create --artifact .
       - name: Test report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: api-test-results
           path: test-results/
           retention-days: 7
       - name: Validated deployment artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: api-build-${{ github.sha }}
           if-no-files-found: error

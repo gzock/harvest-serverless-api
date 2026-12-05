@@ -87,7 +87,7 @@ Parameters:
     Default: 900
 Globals:
   Function:
-    Runtime: python3.14
+    Runtime: python3.15
     Architectures:
     - x86_64
     Timeout: 30

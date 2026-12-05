@@ -42,7 +42,7 @@ def main() -> None:
             "--require-hashes",
             "--no-deps",
             "--python-version",
-            "3.14",
+            "3.15",
             "--python-platform",
             "x86_64-manylinux_2_28",
             "--only-binary",
