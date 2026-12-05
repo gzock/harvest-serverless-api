@@ -1,6 +1,6 @@
 UV ?= uv
-SAM_VERSION := 1.169.0
-SAM = $(UV) tool run --from aws-sam-cli==$(SAM_VERSION) sam
+SAM_VERSION := 1.174.1
+SAM = $(UV) tool run --python 3.14 --from aws-sam-cli==$(SAM_VERSION) sam
 
 .PHONY: sync test lint typecheck contract check package validate build
 

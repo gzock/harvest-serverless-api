@@ -145,7 +145,7 @@ def test_every_stream_mapping_can_retry_partial_failures_and_quarantine_exhauste
 def test_every_function_deploys_the_locked_artifact_and_has_bounded_log_retention():
     template = sam_template()
     resources = template["Resources"]
-    assert template["Globals"]["Function"]["Runtime"] == "python3.14"
+    assert template["Globals"]["Function"]["Runtime"] == "python3.15"
     assert template["Globals"]["Function"]["Architectures"] == ["x86_64"]
     for name, resource in resources.items():
         if resource["Type"] != "AWS::Serverless::Function":

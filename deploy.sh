@@ -45,12 +45,14 @@ while [[ $# -gt 0 ]]; do
 done
 
 environment_count=0
-for parameter in "${parameters[@]}"; do
-  if [[ "$parameter" == EnvironmentName=* ]]; then
-    [[ "$parameter" =~ ^EnvironmentName=(dev|staging|prod)$ ]] || { echo 'EnvironmentName must be dev, staging or prod.' >&2; exit 2; }
-    environment_count=$((environment_count + 1))
-  fi
-done
+if [[ ${#parameters[@]} -gt 0 ]]; then
+  for parameter in "${parameters[@]}"; do
+    if [[ "$parameter" == EnvironmentName=* ]]; then
+      [[ "$parameter" =~ ^EnvironmentName=(dev|staging|prod)$ ]] || { echo 'EnvironmentName must be dev, staging or prod.' >&2; exit 2; }
+      environment_count=$((environment_count + 1))
+    fi
+  done
+fi
 [[ "$environment_count" == 1 ]] || { echo 'Exactly one explicit EnvironmentName=dev|staging|prod is required.' >&2; exit 2; }
 
 [[ "$stack_name" =~ ^[A-Za-z][A-Za-z0-9-]{0,127}$ ]] || { echo 'A valid stack name is required.' >&2; exit 2; }
@@ -63,7 +65,7 @@ done
 artifact="$(cd "$artifact" && pwd)"
 script_directory="$(cd "$(dirname "$0")" && pwd)"
 python3 "$script_directory/scripts/artifact_manifest.py" verify --artifact "$artifact"
-command=(uv tool run --from aws-sam-cli==1.169.0 sam deploy
+command=(uv tool run --python 3.14 --from aws-sam-cli==1.174.1 sam deploy
   --template-file "$artifact/.aws-sam/build/template.yaml"
   --stack-name "$stack_name" --s3-bucket "$artifact_bucket" --region "$region"
   --capabilities CAPABILITY_IAM --confirm-changeset)

@@ -77,8 +77,16 @@ def test_execute_uses_saved_artifact_with_explicit_region_and_no_rebuild(deploym
     )
     assert result.returncode == 0, result.stderr
     call = json.loads(log.read_text())
-    assert call["args"][:5] == ["tool", "run", "--from", "aws-sam-cli==1.169.0", "sam"]
-    assert call["args"][5] == "deploy"
+    assert call["args"][:7] == [
+        "tool",
+        "run",
+        "--python",
+        "3.14",
+        "--from",
+        "aws-sam-cli==1.174.1",
+        "sam",
+    ]
+    assert call["args"][7] == "deploy"
     assert str(artifact / ".aws-sam/build/template.yaml") in call["args"]
     assert call["args"][-2:] == ["--parameter-overrides", "EnvironmentName=staging"]
     assert call["cwd"] != str(artifact)

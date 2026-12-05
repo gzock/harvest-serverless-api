@@ -2,15 +2,17 @@
 
 AWS SAM / Lambda / API Gateway / DynamoDB / S3 / Cognitoで構成するHarvest APIです。プロジェクト、場所、撮影対象、写真、テンプレート、帳票生成、通知、法人管理・課金を扱います。フロントエンドは`harvest-webapp`で管理します。
 
-最新の差分レビュー・修正・再検証結果は [2026-11-01の自己レビュー](docs/self-review-2026-11-01.md) を参照してください。
+最新の依存バージョンと検証結果は [2026-12-05の依存更新](docs/dependency-update-2026-12-05.md) を参照してください。
+
+前回の差分レビュー・修正・再検証結果は [2026-11-01の自己レビュー](docs/self-review-2026-11-01.md) を参照してください。
 
 横断的な変更と残課題はwebappリポジトリの`docs/modernization/implementation-status.md`、Python依存・成果物の検証記録は [runtime-validation.md](docs/runtime-validation.md) を参照してください。旧構成を記録した初回監査とは区別しています。
 
 ## 開発環境
 
-- Python 3.14（`.python-version`参照）
-- uv 0.12.23以上（CIは0.12.23に固定）
-- SAM CLI 1.169.0（`uv tool run`でアプリ依存と分離）
+- Python 3.15.2（`.python-version`参照）
+- uv 0.13.13以上（CIは0.13.13に固定）
+- SAM CLI 1.174.1（Python 3.14の`uv tool run`環境でアプリ依存と分離）
 
 ```sh
 uv sync --frozen --group dev
@@ -42,7 +44,7 @@ CIはfrozen install、Ruff、型検査、OpenAPI生成差分、pytest、package�
 SAMのローカル実行にはDockerが必要です。
 
 ```sh
-uv tool run --from aws-sam-cli==1.169.0 sam local start-api
+uv tool run --python 3.14 --from aws-sam-cli==1.174.1 sam local start-api
 ```
 
 フロントエンドの開発API URLは`http://127.0.0.1:3000`です。SAMの実行だけではDynamoDB/S3/Cognitoはローカル化されません。`dev_env.json`や各関数の環境変数を専用開発環境に合わせて用意し、利用するAWS資源と権限を確認してください。unitテストやフロントのmock E2EにはSAM、Docker、AWS資格情報は不要です。
